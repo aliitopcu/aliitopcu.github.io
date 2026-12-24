@@ -1,0 +1,67 @@
+/* CV sayfaları: ekranda ve A4 PDF'te aynı görünür. Tek sütun, tablo yok, düz metin sırası korunur. */
+@font-face { font-family: "Plex"; font-weight: 400; src: url("fonts/IBMPlexSans-Regular.woff") format("woff"); }
+@font-face { font-family: "Plex"; font-weight: 400; font-style: italic; src: url("fonts/IBMPlexSans-Italic.woff") format("woff"); }
+@font-face { font-family: "Plex"; font-weight: 500; src: url("fonts/IBMPlexSans-Medium.woff") format("woff"); }
+@font-face { font-family: "Plex"; font-weight: 600; src: url("fonts/IBMPlexSans-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Plex"; font-weight: 700; src: url("fonts/IBMPlexSans-Bold.woff") format("woff"); }
+
+:root { --ink: #1c2126; --soft: #4a545e; --rule: #cfd5da; --accent: #1f5674; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 400 9.7pt/1.4 "Plex", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; }
+a { color: inherit; text-decoration: none; }
+
+.sayfa { max-width: 210mm; margin: 0 auto; padding: 14mm 16mm; }
+
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; padding-bottom: 3.6mm; border-bottom: 1.6pt solid var(--accent); }
+h1 { font-size: 23pt; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+.unvan { margin-top: 1.4mm; font-size: 12pt; font-weight: 600; }
+.alan { font-size: 10.5pt; color: var(--accent); font-weight: 500; }
+.iletisim { margin-top: 2.6mm; color: var(--soft); }
+.iletisim.baglanti { margin-top: 0.3mm; }
+.iletisim span + span::before, .iletisim span + a::before, .iletisim a + a::before { content: "  |  "; color: var(--rule); }
+.foto { width: 24mm; height: 32mm; object-fit: cover; flex: none; border: 0.5pt solid var(--rule); }
+
+section { margin-top: 3.9mm; }
+h2 { font-size: 11pt; font-weight: 700; color: var(--accent); margin-bottom: 1.2mm; break-after: avoid; }
+section > p { max-width: 172mm; }
+section.liste > p, section > p.duz { max-width: none; }
+
+.is { margin-top: 2.3mm; break-inside: avoid; }
+.is:first-of-type { margin-top: 0; }
+.satir { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+.satir h3 { font-size: 10.4pt; font-weight: 600; }
+.satir .tarih { flex: none; color: var(--soft); font-variant-numeric: tabular-nums; }
+ul { margin: 0.8mm 0 0 4.4mm; }
+li { margin-top: 0.35mm; }
+li::marker { color: var(--accent); }
+
+.liste p { margin-top: 0.6mm; }
+.liste p:first-of-type { margin-top: 0; }
+.liste b { font-weight: 600; }
+
+.ust { display: none; }
+
+@media screen {
+  body { background: #eceff1; }
+  .sayfa { margin: 24px auto; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .14); }
+  .ust { display: flex; justify-content: space-between; max-width: 210mm; margin: 20px auto 0; padding: 0 4px; font-size: 15px; }
+  .ust a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .ust a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+@media screen and (max-width: 700px) {
+  body { font-size: 16px; background: #fff; }
+  .sayfa { margin: 0; padding: 22px 20px 40px; box-shadow: none; }
+  .ust { margin-top: 14px; padding: 0 20px; }
+  h1 { font-size: 30px; } .unvan { font-size: 18px; } .alan { font-size: 16px; }
+  h2 { font-size: 18px; } .satir h3 { font-size: 16.5px; }
+  .satir { flex-direction: column; gap: 0; }
+  .iletisim span, .iletisim a { display: block; }
+  .iletisim span + span::before, .iletisim span + a::before, .iletisim a + a::before { content: none; }
+  header { gap: 16px; }
+  .foto { width: 84px; height: 112px; }
+  section { margin-top: 24px; } .is { margin-top: 16px; } ul { margin-left: 20px; }
+}
+@page { size: A4; margin: 11mm 15mm 9mm; }
+@media print { .sayfa { max-width: none; padding: 0; } }
